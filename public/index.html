@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Автоматизация фитнес-клубов</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <header class="header">
+            <div class="header-inner">
+                <div class="logo">
+                    <span class="logo-mark">FC</span>
+                    <div>
+                        <h1>FitClub Network</h1>
+                        <p>Автоматизация фитнес-клубов</p>
+                    </div>
+                </div>
+                <div id="authStatus" class="auth-status"></div>
+            </div>
+        </header>
+
+        <div id="authForms" class="auth-wrap">
+            <div class="auth-card auth-card-lg">
+                <div class="auth-brand">
+                    <span class="logo-mark lg">FC</span>
+                    <h2>FitClub Network</h2>
+                    <p>Система управления сетью фитнес-клубов</p>
+                </div>
+                <form id="loginForm" class="auth-form active">
+                    <h3>Вход в систему</h3>
+                    <div class="form-group">
+                        <label for="loginUsername">Имя пользователя</label>
+                        <input type="text" id="loginUsername" required placeholder="admin" autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Пароль</label>
+                        <input type="password" id="loginPassword" required placeholder="••••••••" autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block btn-lg">Войти</button>
+                    <p class="auth-hint">Доступ только для сотрудников. Регистрация новых администраторов отключена.</p>
+                </form>
+            </div>
+        </div>
+
+        <div id="mainContent" class="main" style="display: none;">
+            <section class="section">
+                <div class="section-head">
+                    <h2>Клубы сети</h2>
+                    <p class="muted">Нажмите на карточку, чтобы открыть расписание</p>
+                </div>
+                <div id="clubsList" class="clubs-grid"></div>
+            </section>
+
+            <section class="section">
+                <div class="stats-grid" id="statistics"></div>
+            </section>
+
+            <section class="section">
+                <div class="toolbar">
+                    <div class="form-group toolbar-item">
+                        <label for="clubFilter">Фильтр по клубу</label>
+                        <select id="clubFilter">
+                            <option value="">Все клубы</option>
+                        </select>
+                    </div>
+                    <div class="search-bar toolbar-item grow">
+                        <input type="text" id="searchInput" placeholder="Поиск по имени, телефону или email...">
+                        <button class="btn btn-primary" onclick="searchClients()">Найти</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="panel">
+                    <h2>Добавить клиента</h2>
+                    <form id="clientForm" class="client-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="clientClub">Клуб *</label>
+                                <select id="clientClub" required>
+                                    <option value="">Выберите клуб</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="fullName">ФИО *</label>
+                                <input type="text" id="fullName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Телефон *</label>
+                                <input type="tel" id="phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email">
+                            </div>
+                            <div class="form-group">
+                                <label for="birthDate">Дата рождения</label>
+                                <input type="date" id="birthDate">
+                            </div>
+                            <div class="form-group">
+                                <label for="address">Адрес</label>
+                                <input type="text" id="address">
+                            </div>
+                            <div class="form-group">
+                                <label for="membershipType">Тип абонемента</label>
+                                <select id="membershipType">
+                                    <option value="monthly">Месячный — 5000 ₽</option>
+                                    <option value="quarterly">Квартальный — 13500 ₽</option>
+                                    <option value="yearly">Годовой — 48000 ₽</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="startDate">Дата начала</label>
+                                <input type="date" id="startDate">
+                            </div>
+                            <div class="form-group">
+                                <label for="price">Стоимость</label>
+                                <input type="number" id="price" placeholder="5000">
+                            </div>
+                            <div class="form-group">
+                                <label for="notes">Примечания</label>
+                                <input type="text" id="notes">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Добавить клиента</button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="panel">
+                    <h2>Клиенты</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ФИО</th>
+                                    <th>Клуб</th>
+                                    <th>Телефон</th>
+                                    <th>Абонемент</th>
+                                    <th>Статус</th>
+                                    <th>Посещений</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="clientsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="panel" id="remindersCard" style="display: none;">
+                    <h2>Истекающие абонементы</h2>
+                    <div id="remindersList" class="reminders"></div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div id="clubModal" class="modal">
+        <div class="modal-dialog modal-wide">
+            <button class="modal-close" onclick="closeClubModal()">&times;</button>
+            <div id="clubDetails"></div>
+        </div>
+    </div>
+
+    <div id="clientModal" class="modal">
+        <div class="modal-dialog">
+            <button class="modal-close" onclick="closeClientModal()">&times;</button>
+            <div id="clientDetails"></div>
+        </div>
+    </div>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>
